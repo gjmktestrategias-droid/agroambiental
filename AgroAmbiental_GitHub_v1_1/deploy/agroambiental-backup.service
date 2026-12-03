@@ -1,0 +1,14 @@
+[Unit]
+Description=AgroAmbiental - backup diario do banco (mantem 30 dias)
+
+[Service]
+Type=oneshot
+User=agroambiental
+Group=agroambiental
+Environment=DADOS=/var/lib/agroambiental
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/agroambiental/server/backup.mjs
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/agroambiental

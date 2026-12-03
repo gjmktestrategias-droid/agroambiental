@@ -1,0 +1,22 @@
+[Unit]
+Description=AgroAmbiental v1.2 - API de sincronizacao (criaart.site), porta 8010
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agroambiental
+Group=agroambiental
+WorkingDirectory=/opt/agroambiental
+Environment=PORTA=8010
+Environment=DADOS=/var/lib/agroambiental
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/agroambiental/server/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/agroambiental
+
+[Install]
+WantedBy=multi-user.target
